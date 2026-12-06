@@ -1,0 +1,32 @@
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  transition: background 0.3s, border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+header.s { background: var(--bg); border-color: var(--line); }
+
+.lg { display: flex; align-items: center; gap: 12px; text-decoration: none; position: relative; z-index: 2; line-height: 1.15; }
+.lg img { width: 48px; height: 42px; flex: none; object-fit: contain; }
+.lg b { display: block; font-size: 0.85rem; letter-spacing: 0.04em; }
+.lg small { font-size: 0.62rem; letter-spacing: 0.14em; color: var(--mut); }
+
+nav ul { display: flex; gap: clamp(16px, 2vw, 30px); list-style: none; margin: 0; padding: 0; }
+nav a { position: relative; text-decoration: none; font-weight: 500; white-space: nowrap; }
+nav ul a::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--ac);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s;
+}
+nav ul a:hover::after, nav ul a.on::after { transform: scaleX(1); transform-origin: left; }
+
+.mc, #bg { display: none; }

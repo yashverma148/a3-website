@@ -1,0 +1,21 @@
+.cta { position: relative; overflow: hidden; border-radius: 56px 56px 0 0; padding: clamp(72px, 12vw, 160px) 0; text-align: center; }
+.cta .goo { opacity: 0.8; }
+.cta .b1 { right: auto; left: -8vw; top: auto; bottom: -10vw; }
+.cta .b2 { right: -4vw; bottom: auto; top: -3vw; }
+.cta h2 { max-width: none; font-size: clamp(2.1rem, 6.4vw, 6rem); margin: 0 auto 24px; }
+.cta h2 .zp { display: block; color: var(--ac); }
+.cta .lead { margin: 0 auto 38px; color: var(--ink); opacity: 0.8; }
+.cta .wrap { position: relative; }
+.cta .btn { --bg: #0f0f11; }
+
+footer { padding: 70px 0 30px; border-top: 1px solid var(--line); }
+.fg { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 36px; }
+footer h4 { margin: 0 0 14px; font-size: 0.78rem; letter-spacing: 0.2em; color: var(--ac); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+footer a { text-decoration: none; opacity: 0.85; }
+footer a:hover { opacity: 1; color: var(--ac); }
+footer p { color: var(--mut); margin: 12px 0; }
+.ok { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.ok::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #2fd27a; animation: pu 2s infinite; }
+.fb { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--mut); }
+.fb div { display: flex; gap: 20px; flex-wrap: wrap; }

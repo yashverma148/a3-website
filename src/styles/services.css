@@ -1,0 +1,50 @@
+/* Equal-size cards: 3 columns desktop, 2 tablet, 1 mobile (see responsive.css) */
+.services-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "label ." "title copy"; column-gap: clamp(32px, 6vw, 90px); align-items: center; }
+.services-head > .lab { grid-area: label; }
+.services-head > h2 { grid-area: title; margin-bottom: 0; }
+.services-head > .lead { grid-area: copy; }
+.sg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; margin-top: clamp(36px, 5vw, 56px); }
+.sc { position: relative; overflow: hidden; min-height: 280px; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); display: flex; flex-direction: column; }
+
+/* Liquid fill from the cursor entry point */
+.sc::before { content: ''; position: absolute; z-index: 0; left: var(--x, 50%); top: var(--y, 100%); width: 260%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%) scale(0); transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sc:hover::before, .sc:focus-within::before { transform: translate(-50%, -50%) scale(1); }
+.sc > * { position: relative; z-index: 1; transition: color 0.5s; }
+.sc:hover > *, .sc:focus-within > * { color: var(--bg); }
+.sc small { font-weight: 700; }
+.service-card-art { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; height: 112px; margin: 6px 0 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(135deg, var(--card), var(--bg)); }
+.service-card-art-glow { position: absolute; z-index: -1; width: 96px; height: 96px; border-radius: 50%; background: rgba(230, 58, 14, 0.14); filter: blur(22px); }
+.service-card-art-panel { position: absolute; border: 1px solid color-mix(in srgb, var(--ac) 35%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--card) 82%, transparent); }
+.service-card-art-panel-one { width: 48px; height: 32px; left: 22%; bottom: 10px; transform: rotate(-9deg); }
+.service-card-art-panel-two { width: 42px; height: 28px; right: 22%; top: 10px; transform: rotate(9deg); }
+.service-card-art .ic { z-index: 1; width: 58px; height: 58px; padding: 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.sc:hover .service-card-art, .sc:focus-within .service-card-art { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); }
+.sc:hover .service-card-art-panel, .sc:focus-within .service-card-art-panel { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); }
+.sc h3 { font-size: clamp(1.15rem, 1.55vw, 1.4rem); letter-spacing: -0.02em; margin: 8px 0 5px; }
+.sc p { margin: 0 0 10px; color: var(--mut); font-size: 0.92rem; line-height: 1.45; }
+.sc:hover p, .sc:focus-within p { opacity: 0.85; }
+.sc a { margin-top: auto; font-size: 0.92rem; font-weight: 700; text-decoration: none; }
+
+/* RGB Glitch on hover */
+.sc:hover h3 { animation: gl 0.5s steps(2) 2; }
+@keyframes gl {
+  0% { text-shadow: 3px 0 #f0f, -3px 0 #0ff; }
+  50% { text-shadow: -3px 1px #f0f, 3px -1px #0ff; }
+  100% { text-shadow: none; }
+}
+
+/* Per-service icon animations */
+.ic { width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sc .ic, .sc small { color: var(--ac); }
+.sc:hover .ic, .sc:hover small { color: var(--bg); }
+.ic * { transform-box: fill-box; transform-origin: center; }
+.a1, .a5 { stroke-dasharray: var(--l); animation: dr 2.6s ease-in-out infinite alternate; }
+@keyframes dr { from { stroke-dashoffset: var(--l); } to { stroke-dashoffset: 0; } }
+.a2 { animation: pu 2s ease-in-out infinite; }
+@keyframes pu { 50% { transform: scale(1.5); } }
+.a3 { animation: sk 1.8s ease-in-out infinite; }
+@keyframes sk { 50% { transform: translateX(5px) skewX(-14deg); } }
+.a4 { animation: ro 12s linear infinite; }
+@keyframes ro { to { transform: rotate(360deg); } }
+.a6 { animation: wg 2.4s ease-in-out infinite; }
+@keyframes wg { 50% { transform: translate(6px, 6px); } }

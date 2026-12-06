@@ -1,0 +1,27 @@
+/* Design tokens: light by default, dark follows the OS. ".dk" forces a dark surface (CTA, footer). */
+:root {
+  --bg: #f3efe6;
+  --ink: #121214;
+  --mut: #5d5b56;
+  --card: #fbf9f3;
+  --line: #d8d2c4;
+  --ac: #e63a0e;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f0f11; --ink: #f2eee6; --mut: #a39f97; --card: #18181b; --line: #2b2b30; --ac: #ff6a3d;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0f0f11; --ink: #f2eee6; --mut: #a39f97; --card: #18181b; --line: #2b2b30; --ac: #ff6a3d;
+}
+
+.dk {
+  --bg: #0f0f11; --ink: #f2eee6; --mut: #a39f97; --line: #2b2b30; --ac: #ff6a3d;
+  background: var(--bg);
+  color: var(--ink);
+}
